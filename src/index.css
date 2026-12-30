@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", "Arial", system-ui, sans-serif;
+
+  /* Surfaces, light to dark */
+  --color-page: #f3f5f6;
+  --color-sheet: #ffffff;
+  --color-well: #e2e7ea;
+  --color-inverse: #14181b;
+
+  /* Text */
+  --color-ink: #14181b;
+  --color-ink-muted: #4c565d;
+  --color-on-inverse: #f3f5f6;
+  --color-on-inverse-muted: #b3bdc4;
+
+  /* Rules */
+  --color-rule: #c5cdd2;
+  --color-rule-strong: #14181b;
+  --color-rule-inverse: #48525a;
+
+  /* The only accent: actions and the blank name label */
+  --color-accent: #ff5a1f;
+  --color-accent-hover: #ff7340;
+
+  --text-display: clamp(2.5rem, 1.1rem + 5.6vw, 5.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.012em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-block-start: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    word-spacing: 0.05em;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-inverse :focus-visible {
+    outline-color: var(--color-on-inverse);
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-page);
+  }
+  .on-inverse ::selection {
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+}
+
+@utility display-type {
+  font-weight: 780;
+  font-stretch: 118%;
+  text-wrap: balance;
+}
+
+@utility label-type {
+  font-size: 0.9375rem;
+  font-weight: 520;
+  font-stretch: 88%;
+  line-height: 1.35;
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility press {
+  transition:
+    scale 150ms ease-out,
+    background-color 150ms ease-out;
+  &:active {
+    scale: 0.96;
+  }
+}
